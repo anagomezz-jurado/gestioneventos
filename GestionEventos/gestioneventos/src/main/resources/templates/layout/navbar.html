@@ -1,0 +1,27 @@
+<nav th:fragment="navbar" xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Gestión Eventos</a>
+
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/eventos}">Eventos</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/inscripciones/mis-inscripciones}">Mis Inscripciones</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a class="nav-link text-warning" th:href="@{/usuarios}">Gestionar Usuarios</a>
+            </li>
+        </ul>
+
+        <div class="navbar-nav ms-auto" sec:authorize="isAuthenticated()">
+            <span class="nav-link text-light me-3" sec:authentication="name">Usuario</span>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button class="btn btn-outline-danger btn-sm">Salir</button>
+            </form>
+        </div>
+    </div>
+</nav>

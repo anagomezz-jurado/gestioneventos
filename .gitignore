@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Archivos grandes
+*.mp4
+*.jar
